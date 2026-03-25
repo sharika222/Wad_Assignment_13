@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Greeting</title>
+
+    <!-- AngularJS Library -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-app="studentApp" ng-controller="studentController">
+
+    Enter Name: <input type="text" ng-model="studentName">
+
+    <h2>Hello, {{ studentName }}!</h2>
+
+    <script>
+        var app = angular.module("studentApp", []);
+
+        app.controller("studentController", function($scope) {
+            $scope.studentName = "";
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Counter App</title>
+
+    <!-- AngularJS Library -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-app="counterApp" ng-controller="counterController">
+
+    <h3>Counter: {{ count }}</h3>
+
+    <button ng-click="increment()">Click Me</button>
+
+    <script>
+        var app = angular.module("counterApp", []);
+
+        app.controller("counterController", function($scope) {
+            $scope.count = 0;
+
+            $scope.increment = function() {
+                $scope.count++;
+            };
+        });
+    </script>
+
+</body>
+</html>

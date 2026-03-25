@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Email Validation</title>
+
+    <!-- AngularJS Library -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-app="emailApp" ng-controller="emailController">
+
+    <form name="myForm" ng-submit="submitForm()">
+        Enter Email:
+        <input type="email" name="email" ng-model="email" required>
+
+        <br><br>
+
+        <!-- INVALID Message -->
+        <span style="color:red" 
+              ng-show="submitted && myForm.email.$invalid">
+            <span ng-show="myForm.email.$error.required">Email is required.</span>
+            <span ng-show="myForm.email.$error.email">Invalid email format.</span>
+        </span>
+
+        <!-- VALID Message -->
+        <span style="color:green" 
+              ng-show="submitted && myForm.email.$valid">
+            Valid Email ✔
+        </span>
+
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        var app = angular.module("emailApp", []);
+
+        app.controller("emailController", function($scope) {
+            $scope.email = "";
+            $scope.submitted = false;
+
+            $scope.submitForm = function() {
+                $scope.submitted = true;
+            };
+        });
+    </script>
+
+</body>
+</html>
